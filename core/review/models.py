@@ -48,7 +48,7 @@ class Review(BaseModelMixin):
         null=True,
         help_text=_('The label of the sentiment'),
     )
-    keyword = JSONField(
+    keywords = JSONField(
         verbose_name=_('Keywords'),
         blank=True,
         null=True,

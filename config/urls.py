@@ -28,6 +28,7 @@ urlpatterns = [
         name="redoc",
     ),
     path("api/", include("core.company.urls")),
+    path("api/", include("core.review.urls")),
 ]
 
 if not settings.PRODUCTION:
