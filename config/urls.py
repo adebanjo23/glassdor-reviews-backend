@@ -27,6 +27,7 @@ urlpatterns = [
         SpectacularRedocView.as_view(url_name="schema"),
         name="redoc",
     ),
+    path("api/", include("core.company.urls")),
 ]
 
 if not settings.PRODUCTION:

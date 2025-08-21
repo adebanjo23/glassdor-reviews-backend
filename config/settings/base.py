@@ -15,7 +15,7 @@ from pathlib import Path
 from django.utils.timezone import timedelta
 from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
-# from core.utils import enums
+from core.utils import enums
 
 from .. import env
 
@@ -59,7 +59,11 @@ INSTALLED_APPS = [
     "corsheaders",
 ]
 
-CORE_APPS = []
+CORE_APPS = [
+    "core.company.apps.CompanyConfig",
+    "core.review.apps.ReviewConfig",
+    "core.utils.apps.UtilsConfig",
+]
 
 INSTALLED_APPS += CORE_APPS
 
@@ -145,16 +149,11 @@ CORS_ALLOWED_ORIGINS = env.list(
 
 
 REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": (
-        # "rest_framework_simplejwt.authentication.JWTAuthentication",
-    ),
+    "DEFAULT_AUTHENTICATION_CLASSES": (),
     "DEFAULT_RENDERER_CLASSES": [
         "rest_framework.renderers.JSONRenderer",
     ],
-    "DEFAULT_PERMISSION_CLASSES": (
-        "rest_framework.permissions.IsAuthenticated",
-        # "core.utils.permissions.EnforceAccountBan",
-    ),
+    "DEFAULT_PERMISSION_CLASSES": (),
     "DEFAULT_PARSER_CLASSES": [
         "rest_framework.parsers.JSONParser",
     ],
@@ -163,7 +162,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.AnonRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"anon": "50/minute"},
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    # "EXCEPTION_HANDLER": "core.utils.exceptions.exceptions.custom_exception_handler",
+    "EXCEPTION_HANDLER": "core.utils.exceptions.exceptions.custom_exception_handler",
 }
 
 
@@ -174,8 +173,7 @@ SPECTACULAR_SETTINGS = {
     "VERSION": f"V{API_VERSION}",
     "SERVE_INCLUDE_SCHEMA": False,
     "ENUM_NAME_OVERRIDES": {
-        # "AccountTypeEnum": enums.UserAccountType.choices(),
-        # "GenderTypeEnum": enums.UserGenderType.choices(),
+        "SentimentLabelEnum": enums.SentimentLabel.choices(),
     }
 }
 
@@ -185,7 +183,34 @@ UNFOLD = {
     "SITE_DESCRIPTION": "API for fetching reveiws of businesses from review sites",
     "SITE_HEADER": "Glassdoor-Reviews",
     "SHOW_HISTORY": True,
-    "SIDEBAR": {}
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+        "navigation": [
+            {
+                "title": _("Company"),
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("Companies"),
+                        "icon": "business",
+                        "link": reverse_lazy("admin:company_company_changelist"),
+                    },
+                ],
+            },
+            {
+                "title": _("Review"),
+                "collapsible": True,
+                "items": [
+                    {
+                        "title": _("Reviews"),
+                        "icon": "rate_review",
+                        "link": reverse_lazy("admin:review_review_changelist"),
+                    },
+                ],
+            },
+        ]        
+    }
 }
 
 
